@@ -20,7 +20,8 @@ Nie auf `main` arbeiten – Vercel deployt `main` automatisch live (Projekt `fli
 - Einträge der Nutzer sind privat. Nie für Auswertungen, Tests oder Vertrieb lesen.
 - Leitlinie: Bedienung schlank und einfach, bestes Ergebnis für den Nutzer, Genauigkeit ohne übertriebene Komplexität.
 - Sprache: Deutsch, klar. Fragen im Roulette verständlich formulieren; das Journal ist direkt, aber alltagstauglich.
-- Offen: Designsystem, Impressum/Datenschutz, eigener E-Mail-Versand für Anmelde-Links, eigene Domain.
+- Designsystem „Spur · Nacht" (Claude-Artefakt „Spur", Typ Design System): Werte in `web/_src/theme.css`, liegt als letzte Style-Schicht über den App-Styles. Farben der Zeichenflächen tauscht `build.py`. Neue Oberflächen nur mit diesen Werten bauen.
+- Offen: Impressum/Datenschutz, eigener E-Mail-Versand für Anmelde-Links, eigene Domain.
 
 ## UNANTASTBAR ohne ausdrücklichen Auftrag von Florian
 - `src/**` – Renderer und Carrier-Adapter des Konnektors

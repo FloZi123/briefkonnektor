@@ -127,7 +127,7 @@
     window.scrollTo(0, 0); window.dispatchEvent(new Event("resize"));
   }
   function setupViews() {
-    var map = [[".entry", "heute"], [".net", "netz"], ["#time-wrap", "netz"], [".charge", "netz"], ["#detail", "netz"], ["details.more", "netz"], ["#goals", "erkennen"], ["#tone", "erkennen"], ["#prof", "erkennen"], ["section.ausw", "erkennen"]];
+    var map = [[".entry", "heute"], [".net", "heute netz"], ["#time-wrap", "netz"], [".charge", "heute netz"], ["#detail", "netz"], ["details.more", "netz"], ["#goals", "erkennen"], ["#tone", "erkennen"], ["#prof", "erkennen"], ["section.ausw", "erkennen"]];
     map.forEach(function (m) { var L = main.querySelectorAll(":scope > " + m[0]); for (var i = 0; i < L.length; i++) L[i].setAttribute("data-tab", m[1]); });
     var B = tabs.querySelectorAll("button"); for (var i = 0; i < B.length; i++) (function (b) { b.addEventListener("click", function () { setView(b.getAttribute("data-go")); }); })(B[i]);
     main.addEventListener("click", function (ev) { if (main.getAttribute("data-view") !== "erkennen") return; var t = ev.target.closest ? ev.target.closest(".links button:not(.cut), .themen button, #goal-list .txt") : null; if (t) setView("netz"); });

@@ -1,7 +1,7 @@
 main{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
-main[data-view="heute"]>[data-tab]:not([data-tab="heute"]),
-main[data-view="netz"]>[data-tab]:not([data-tab="netz"]),
-main[data-view="erkennen"]>[data-tab]:not([data-tab="erkennen"]){display:none!important}
+main[data-view="heute"]>[data-tab]:not([data-tab~="heute"]),
+main[data-view="netz"]>[data-tab]:not([data-tab~="netz"]),
+main[data-view="erkennen"]>[data-tab]:not([data-tab~="erkennen"]){display:none!important}
 main[data-view="heute"] .head p{visibility:hidden}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);background:#0e1c23;border-top:1px solid var(--line);padding:0 max(.5rem,env(safe-area-inset-left)) env(safe-area-inset-bottom)}
 .tabs button{background:none;border:0;border-top:2px solid transparent;margin-top:-1px;padding:.85rem .25rem .8rem;font-weight:500;color:var(--soft)}

@@ -163,7 +163,7 @@
 
   /* ---------- Zeichnen ---------- */
   function size() { var r = cv.getBoundingClientRect(); if (!r.width) return; dpr = window.devicePixelRatio || 1; W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); dirty = true; }
-  function color(n) { return n.hub ? "#d9b760" : (ART[n.item.art] || ART.frei).c; }
+  function color(n) { return n.hub ? "#f2b544" : (ART[n.item.art] || ART.frei).c; }
   function near(n) { if (!sel) return true; if (n.id === sel) return true; for (var i = 0; i < edges.length; i++) { var e = edges[i]; if ((e.a.id === sel && e.b === n) || (e.b.id === sel && e.a === n)) return true; } return false; }
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
@@ -177,7 +177,7 @@
       if (!e.a.vis || !e.b.vis) return;
       var hot = sel && (e.a.id === sel || e.b.id === sel);
       ctx.globalAlpha = base * (sel ? (hot ? 0.9 : 0.12) : Math.min(0.2 + e.w * 0.18, 0.6));
-      ctx.strokeStyle = e.theme ? "#d9b760" : "#9fc3cc"; ctx.lineWidth = hot ? 1.6 : e.theme ? 0.8 : 1;
+      ctx.strokeStyle = e.theme ? "#f2b544" : "#6b7a8f"; ctx.lineWidth = hot ? 1.6 : e.theme ? 0.8 : 1;
       ctx.beginPath(); ctx.moveTo(e.a.sx, e.a.sy); ctx.lineTo(e.b.sx, e.b.sy); ctx.stroke();
     });
     ctx.globalAlpha = base * (sel ? 0.5 : 0.9); ctx.fillStyle = "#f3e7b8";
@@ -185,14 +185,14 @@
     nodes.forEach(function (n) {
       if (!n.vis) return;
       var r = n.hub ? 8 : n.item.g ? 6 : n.item.m ? 3 : 4 + Math.min(n.deg, 6) * 0.8; ctx.globalAlpha = base * (n.on ? 1 : 0.25);
-      if (n.hub) { ctx.strokeStyle = "#d9b760"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(n.sx, n.sy, r, 0, 6.283); ctx.stroke(); ctx.fillStyle = "#d9b760"; ctx.beginPath(); ctx.arc(n.sx, n.sy, 2.5, 0, 6.283); ctx.fill(); }
-      else if (n.item.g) { ctx.strokeStyle = "#d9b760"; ctx.fillStyle = "#d9b760"; ctx.lineWidth = 1.6; if (n.item.done) ctx.strokeRect(n.sx - r, n.sy - r, 2 * r, 2 * r); else ctx.fillRect(n.sx - r, n.sy - r, 2 * r, 2 * r); }
+      if (n.hub) { ctx.strokeStyle = "#f2b544"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(n.sx, n.sy, r, 0, 6.283); ctx.stroke(); ctx.fillStyle = "#f2b544"; ctx.beginPath(); ctx.arc(n.sx, n.sy, 2.5, 0, 6.283); ctx.fill(); }
+      else if (n.item.g) { ctx.strokeStyle = "#7fc8a9"; ctx.fillStyle = "#7fc8a9"; ctx.lineWidth = 1.6; if (n.item.done) ctx.strokeRect(n.sx - r, n.sy - r, 2 * r, 2 * r); else ctx.fillRect(n.sx - r, n.sy - r, 2 * r, 2 * r); }
       else if (isR(n.item)) { var q = r + 1.5; ctx.strokeStyle = color(n); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(n.sx, n.sy - q); ctx.lineTo(n.sx + q, n.sy); ctx.lineTo(n.sx, n.sy + q); ctx.lineTo(n.sx - q, n.sy); ctx.closePath(); ctx.stroke(); }
       else { ctx.fillStyle = color(n); ctx.beginPath(); ctx.arc(n.sx, n.sy, r, 0, 6.283); ctx.fill(); }
-      if (n.id === sel) { ctx.strokeStyle = "#e6ece8"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(n.sx, n.sy, r + 4, 0, 6.283); ctx.stroke(); }
+      if (n.id === sel) { ctx.strokeStyle = "#e8eaed"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(n.sx, n.sy, r + 4, 0, 6.283); ctx.stroke(); }
       if (n.hub || n.id === sel) {
         var label = n.hub ? String(n.thema.name || "") : n.item.text.replace(/\s+/g, " ").slice(0, 26) + (n.item.text.length > 26 ? "…" : "");
-        ctx.font = (n.hub ? "700 " : "500 ") + "12px Karla, sans-serif"; ctx.fillStyle = n.hub ? "#d9b760" : "#e6ece8";
+        ctx.font = (n.hub ? "700 " : "500 ") + "12px Manrope, sans-serif"; ctx.fillStyle = n.hub ? "#f2b544" : "#e8eaed";
         var tw = ctx.measureText(label).width, lx = Math.max(6, Math.min(W - tw - 6, n.sx - tw / 2)), ly = n.sy - r - 8 < 14 ? n.sy + r + 16 : n.sy - r - 8;
         ctx.fillText(label, lx, ly);
       }
@@ -402,16 +402,16 @@
     var k = window.devicePixelRatio || 1, w = r.width, h = r.height, g = c.getContext("2d"); c.width = Math.round(w * k); c.height = Math.round(h * k); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h);
     var L = 26, R = 14, T = 12, B = 22, n = toneDays.length;
     function Y(v) { return T + (5 - v) / 4 * (h - T - B); }
-    g.font = "12px Karla, sans-serif"; g.textBaseline = "middle";
-    [1, 3, 5].forEach(function (v) { g.strokeStyle = "#27404a"; g.lineWidth = 1; g.beginPath(); g.moveTo(L, Y(v) + 0.5); g.lineTo(w - R, Y(v) + 0.5); g.stroke(); g.fillStyle = "#8fa3a8"; g.textAlign = "left"; g.fillText(String(v), 8, Y(v)); });
+    g.font = "12px Manrope, sans-serif"; g.textBaseline = "middle";
+    [1, 3, 5].forEach(function (v) { g.strokeStyle = "#3a4453"; g.lineWidth = 1; g.beginPath(); g.moveTo(L, Y(v) + 0.5); g.lineTo(w - R, Y(v) + 0.5); g.stroke(); g.fillStyle = "#9aa3af"; g.textAlign = "left"; g.fillText(String(v), 8, Y(v)); });
     toneDays.forEach(function (d, i) { d.x = n === 1 ? (L + w - R) / 2 : L + 6 + i * (w - R - L - 12) / (n - 1); });
-    g.fillStyle = "#8fa3a8"; g.textBaseline = "alphabetic"; g.textAlign = "left"; g.fillText(toneDays[0].label, L, h - 6);
+    g.fillStyle = "#9aa3af"; g.textBaseline = "alphabetic"; g.textAlign = "left"; g.fillText(toneDays[0].label, L, h - 6);
     if (n > 1) { g.textAlign = "right"; g.fillText(toneDays[n - 1].label, w - R, h - 6); }
-    if (toneSel >= 0) { var d0 = toneDays[toneSel]; g.strokeStyle = "#8fa3a8"; g.lineWidth = 1; g.beginPath(); g.moveTo(d0.x + 0.5, T); g.lineTo(d0.x + 0.5, h - B); g.stroke(); $("tone-tip").textContent = d0.label + ": Stimmung " + de(d0.s) + " · Energie " + de(d0.e) + " · " + d0.n + (d0.n === 1 ? " Aufnahme" : " Aufnahmen"); }
+    if (toneSel >= 0) { var d0 = toneDays[toneSel]; g.strokeStyle = "#9aa3af"; g.lineWidth = 1; g.beginPath(); g.moveTo(d0.x + 0.5, T); g.lineTo(d0.x + 0.5, h - B); g.stroke(); $("tone-tip").textContent = d0.label + ": Stimmung " + de(d0.s) + " · Energie " + de(d0.e) + " · " + d0.n + (d0.n === 1 ? " Aufnahme" : " Aufnahmen"); }
     else $("tone-tip").textContent = n > 1 ? "Tagesmittel. Tippe in die Kurve für einen Tag." : "Tagesmittel. Ab dem zweiten Tag entsteht eine Kurve.";
     [["s", "#3987e5"], ["e", "#c98500"]].forEach(function (q) {
       g.strokeStyle = q[1]; g.lineWidth = 2; g.lineJoin = "round"; g.beginPath(); toneDays.forEach(function (d, i) { if (i) g.lineTo(d.x, Y(d[q[0]])); else g.moveTo(d.x, Y(d[q[0]])); }); g.stroke();
-      toneDays.forEach(function (d, i) { var last = i === n - 1 || i === toneSel; if (!last && n > 14) return; g.fillStyle = "#11222a"; g.beginPath(); g.arc(d.x, Y(d[q[0]]), last ? 6.5 : 4.5, 0, 6.283); g.fill(); g.fillStyle = q[1]; g.beginPath(); g.arc(d.x, Y(d[q[0]]), last ? 4.5 : 2.5, 0, 6.283); g.fill(); });
+      toneDays.forEach(function (d, i) { var last = i === n - 1 || i === toneSel; if (!last && n > 14) return; g.fillStyle = "#171b22"; g.beginPath(); g.arc(d.x, Y(d[q[0]]), last ? 6.5 : 4.5, 0, 6.283); g.fill(); g.fillStyle = q[1]; g.beginPath(); g.arc(d.x, Y(d[q[0]]), last ? 4.5 : 2.5, 0, 6.283); g.fill(); });
     });
   }
   function renderProf() {
