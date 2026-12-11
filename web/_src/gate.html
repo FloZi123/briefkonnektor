@@ -1,0 +1,12 @@
+<div class="gate" id="gate">
+  <h1>Spur</h1>
+  <p class="lead">Sichtbar machen, was in dir arbeitet.</p>
+  <form id="gate-form" hidden novalidate>
+    <label for="gate-email" class="small">Deine E-Mail-Adresse</label>
+    <input id="gate-email" type="email" autocomplete="email" inputmode="email" placeholder="name@beispiel.de" required>
+    <button type="submit" class="btn" id="gate-send">Anmelde-Link senden</button>
+  </form>
+  <p class="gate-msg" id="gate-msg" role="status">Einen Moment …</p>
+  <div id="gate-out" hidden><button type="button" class="btn ghost" id="gate-signout">Mit anderer Adresse anmelden</button></div>
+  <p class="small">Testfassung, nur für eingeladene Adressen. Deine Einträge liegen in einer Datenbank in der EU und werden für Fragen und Auswertungen an ein KI-Modell von Anthropic geschickt. Der Betreiber hat technisch Zugriff auf die Datenbank, liest deine Einträge aber nicht.</p>
+</div>
