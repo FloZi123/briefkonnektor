@@ -9,7 +9,7 @@ function serviceHeaders(service, extra) {
   return h;
 }
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ code: "invalid_argument" });
 
@@ -63,4 +63,4 @@ module.exports = async (req, res) => {
     console.error("ai error", e && e.message);
     return res.status(502).json({ code: "upstream_error" });
   }
-};
+}
